@@ -1,0 +1,249 @@
+/* AI Builder Course design kit, for Next.js starters and demo apps (Tailwind CSS 4,
+   the create-next-app default). Replace app/globals.css with this file, and put
+   fonts/inter.woff2 next to it. The colours, cards and headings are the course site's own.
+   Pick a look in app/layout.tsx: <html lang="en" data-look="harbour">
+   Give each business its own colour by changing --accent in that look below.
+   The same looks as ../course.css. Change one, change the other.
+   Tailwind classes this adds: bg-bg, bg-surface, text-text, text-muted, border-line,
+   bg-accent, text-accent, text-on-accent, font-heading, rounded-kit.
+   Its own classes: site-header, brand, hero, card, row, form, button, small, secondary, link, badge, notice, said, ticks. */
+
+@import "tailwindcss";
+
+/* Inter, by Rasmus Andersson, SIL Open Font License 1.1. In the repo, so nothing downloads from elsewhere. */
+@font-face {
+  font-family: "Inter Kit";
+  src: url("./fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* The plain look: lilac light, navy ink, violet. */
+:root {
+  --bg: #f7f4fe;
+  --surface: #ffffff;
+  --text: #141a46;
+  --muted: #4b4f85;
+  --line: #e0d7f4;
+  --control: #9a8bcf;
+  --accent: #5b2fd6;
+  --on-accent: #ffffff;
+  --tint: #f1eafd;
+  --glow: #d9f5ef;
+  --warm: #fff1d6;
+  --hero: linear-gradient(135deg, #8b3fe6 0%, #7a48e4 55%, #6a4fdc 100%);
+  --hero-glow: rgba(94, 240, 210, 0.5);
+  --on-hero: #ffffff;
+  --on-hero-soft: #f1ebff;
+  --shade: rgba(59, 31, 168, 0.35);
+  --heading-font: "Inter Kit", Inter, system-ui, sans-serif;
+  --text-font: "Inter Kit", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 10px;
+  --width: 64rem;
+}
+
+/* Warm light, like paper in the sun: bakeries, ceramics, farm stays, bookshops. */
+[data-look="clay"] {
+  --bg: #fffaf0;
+  --line: #eadfca;
+  --control: #ab9a78;
+  --muted: #5a5470;
+  --tint: #fff1d6;
+  --glow: #f3e9ff;
+  --warm: #ffe7b3;
+  --hero: linear-gradient(135deg, #ffd47e 0%, #ffc75a 60%, #ffb84a 100%);
+  --hero-glow: rgba(255, 255, 255, 0.6);
+  --on-hero: #141a46;
+  --on-hero-soft: #3a3560;
+  --shade: rgba(122, 82, 0, 0.28);
+}
+
+/* The plain look with sharper corners and a navy panel: agencies, clinics, law offices, tools. */
+[data-look="ink"] {
+  --bg: #faf8ff;
+  --hero: linear-gradient(135deg, #141a46 0%, #2a2a78 60%, #3f1fa8 100%);
+  --hero-glow: rgba(124, 77, 255, 0.6);
+  --radius: 8px;
+}
+
+/* Leaf green and round shapes: gardens, groomers, gyms, schools. */
+[data-look="garden"] {
+  --bg: #f3fbf6;
+  --line: #cfe8db;
+  --control: #7fae97;
+  --muted: #43596a;
+  --accent: #2d7f57;
+  --tint: #d9f5ea;
+  --glow: #d9f5ef;
+  --hero: linear-gradient(135deg, #1f6b4a 0%, #2d7f57 60%, #2f8a68 100%);
+  --hero-glow: rgba(255, 199, 90, 0.5);
+  --shade: rgba(31, 107, 74, 0.32);
+  --radius: 16px;
+}
+
+/* Clear blue: bike shops, couriers, rentals, sports clubs. */
+[data-look="harbour"] {
+  --bg: #f5f7ff;
+  --line: #d5dcf7;
+  --control: #8d9bd6;
+  --accent: #4356dc;
+  --tint: #e6ebff;
+  --glow: #d9f5ef;
+  --hero: linear-gradient(135deg, #2b3aa8 0%, #4356dc 60%, #5a64e0 100%);
+  --hero-glow: rgba(94, 240, 210, 0.55);
+  --shade: rgba(43, 58, 168, 0.32);
+  --radius: 10px;
+}
+
+/* Dark: theatres, music schools, events, bars. */
+[data-look="night"] {
+  --bg: #141a46;
+  --surface: #20275c;
+  --text: #ffffff;
+  --muted: #cfc6f2;
+  --line: #3b4283;
+  --control: #7f79c4;
+  --accent: #ffc75a;
+  --on-accent: #141a46;
+  --tint: #2b3270;
+  --glow: #3a2a86;
+  --warm: #2a2163;
+  --hero: linear-gradient(135deg, #6a35c9 0%, #5b3fc4 55%, #4a44b8 100%);
+  --hero-glow: rgba(255, 199, 90, 0.4);
+  --shade: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-heading: var(--heading-font);
+  --font-sans: var(--text-font);
+  --radius-kit: var(--radius);
+}
+
+/* Plain tags look right before any class is added. Tailwind classes still win over these. */
+@layer base {
+  html { background: var(--bg); }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 520px at 96% -4%, var(--glow) 0%, transparent 70%),
+      radial-gradient(700px 480px at -6% 96%, var(--warm) 0%, transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--text-font);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: var(--heading-font); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+  h2 { font-size: clamp(1.35rem, 3vw, 1.65rem); }
+  h3 { font-size: 1.15rem; }
+  a { color: var(--accent); font-weight: 600; text-underline-offset: 0.2em; }
+  main a:not(.button) { text-decoration: underline; text-decoration-thickness: 1.5px; }
+  label { font-weight: 600; font-size: 0.95rem; }
+  input, select, textarea {
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--control);
+    border-radius: calc(var(--radius) * 0.7);
+    padding: 0.65rem 0.8rem;
+    min-height: 2.9rem;
+    width: 100%;
+    font-weight: 400;
+  }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
+  input[type="checkbox"], input[type="radio"] { width: auto; min-height: 0; accent-color: var(--accent); }
+  button, [type="submit"] {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 1.5px solid var(--accent);
+    border-radius: calc(var(--radius) * 0.7);
+    padding: 0.65rem 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+  th { text-align: left; font-weight: 700; }
+  thead th { font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); background: var(--tint); }
+  th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tbody tr:last-child > * { border-bottom: 0; }
+}
+
+@layer components {
+  /* The bar at the top: the shop's name on the left, links on the right. */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 1.25rem;
+    padding: 0.8rem max(1rem, calc((100% - var(--width)) / 2 + 1rem));
+    margin-bottom: 2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem; font-size: 0.92rem; }
+  .site-header a { text-decoration: none; }
+  .site-header nav a:hover { text-decoration: underline; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text); font-family: var(--heading-font); font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+  /* A leaf in the business's colour, until it has a logo. */
+  .brand::before { content: ""; width: 1.15rem; height: 1.15rem; border-radius: 0 100% 0 100%; background: var(--accent); }
+
+  /* The coloured panel with the page's title. One for each site, on its first page. */
+  .hero {
+    padding: clamp(1.6rem, 5vw, 3rem);
+    border-radius: calc(var(--radius) * 1.3);
+    background: radial-gradient(520px 380px at 100% 0%, var(--hero-glow) 0%, transparent 70%), var(--hero);
+    box-shadow: 0 18px 40px -24px var(--shade);
+    color: var(--on-hero);
+    --text: var(--on-hero);
+    --muted: var(--on-hero-soft);
+  }
+  .hero h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); }
+  .hero p { max-width: 40rem; }
+  .hero .button { background: #ffc75a; border-color: #ffc75a; color: #141a46; }
+  [data-look="clay"] .hero .button { background: #141a46; border-color: #141a46; color: #ffffff; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; box-shadow: 0 10px 30px -20px var(--shade); }
+  .row > .button, .row > form { flex-shrink: 0; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .form { display: grid; gap: 1rem; }
+
+  .button { display: inline-block; background: var(--accent); color: var(--on-accent); border: 1.5px solid var(--accent); border-radius: calc(var(--radius) * 0.7); padding: 0.65rem 1.25rem; font-weight: 700; line-height: 1.5; text-align: center; text-decoration: none; cursor: pointer; }
+  .button:hover, button:hover { filter: brightness(1.08); }
+  .button.small { padding: 0.35rem 0.95rem; font-size: 0.95rem; }
+  button.secondary, .button.secondary { background: var(--surface); color: var(--accent); }
+  /* A button that looks like a link, for "Log out". */
+  button.link { padding: 0; border: 0; background: transparent; color: var(--accent); font-weight: 600; }
+  button.link:hover { text-decoration: underline; }
+  .badge { display: inline-block; padding: 0.1rem 0.65rem; border-radius: 99px; background: var(--tint); border: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+  .notice { margin-top: 1.5rem; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-left: 5px solid var(--accent); background: var(--surface); border-radius: calc(var(--radius) * 0.7); }
+
+  li.notice { margin-top: 0; }
+
+  /* What the visitor wrote, in a chat. */
+  .said { justify-self: end; max-width: 85%; padding: 0.6rem 1rem; border-radius: var(--radius); background: var(--tint); border: 1px solid var(--line); }
+
+  /* A plain list with a leaf for each point. */
+  .ticks { display: grid; gap: 0.6rem; list-style: none; padding: 1.1rem 1.25rem; }
+  .ticks > li { position: relative; padding-left: 1.7rem; }
+  .ticks > li::before { content: ""; position: absolute; left: 0.1rem; top: 0.5em; width: 0.75rem; height: 0.75rem; border-radius: 0 100% 0 100%; background: var(--accent); }
+}
